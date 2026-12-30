@@ -1,0 +1,22 @@
+# Render 免费 Web Service 一键部署（Blueprint）
+# 用法：把本目录推到 GitHub 仓库 → Render 控制台 New → Blueprint → 选仓库
+services:
+  - type: web
+    name: iptv-slim
+    runtime: python
+    plan: free
+    buildCommand: "echo no-deps"
+    startCommand: "python3 app.py"
+    envVars:
+      # 首次部署时在 Render 控制台填一个后台密码（必填，不会存进仓库）
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      # 可选：覆盖远程源；不填就用 config.ini 里的默认值
+      - key: REMOTE_M3U
+        value: http://145.239.69.111:20240/live.txt
+      - key: REMOTE_M3U2
+        value: http://45.192.97.170:6001/txt
+      - key: REFRESH_SECONDS
+        value: "120"
